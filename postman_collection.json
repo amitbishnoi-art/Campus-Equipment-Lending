@@ -1,0 +1,165 @@
+{
+  "info": {
+    "name": "Campus Equipment Lending - Lab 02",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Profile (Media Lab)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Media Lab Lending Desk\",\n  \"email\": \"media-desk@example.test\",\n  \"summary\": \"Camera and audio equipment\",\n  \"tags\": [\"media\"]\n}"
+        },
+        "url": "{{baseUrl}}/api/profiles"
+      }
+    },
+    {
+      "name": "List Profiles",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/profiles"
+      }
+    },
+    {
+      "name": "Get Profile by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/profiles/1"
+      }
+    },
+    {
+      "name": "Replace Profile (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Media Lab Desk\",\n  \"email\": \"media-desk@example.test\",\n  \"summary\": \"Cameras, lenses, and audio gear\",\n  \"tags\": [\"media\", \"video\"]\n}"
+        },
+        "url": "{{baseUrl}}/api/profiles/1"
+      }
+    },
+    {
+      "name": "Patch Profile (PATCH)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"summary\": \"Updated camera and audio equipment\",\n  \"name\": null\n}"
+        },
+        "url": "{{baseUrl}}/api/profiles/1"
+      }
+    },
+    {
+      "name": "Search Profiles by Tag",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/profiles/search?tag=MEDIA"
+      }
+    },
+    {
+      "name": "Create Equipment Listing (Camera CAM-014)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Camera CAM-014\",\n  \"description\": \"Mirrorless camera kit with battery and bag\",\n  \"tags\": [\"camera\"],\n  \"ownerId\": 1\n}"
+        },
+        "url": "{{baseUrl}}/api/listings"
+      }
+    },
+    {
+      "name": "List Equipment Listings",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/listings"
+      }
+    },
+    {
+      "name": "Get Listing by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/listings/1"
+      }
+    },
+    {
+      "name": "Replace Listing (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Camera CAM-014\",\n  \"description\": \"Mirrorless camera kit with extra battery\",\n  \"tags\": [\"camera\", \"photo\"],\n  \"ownerId\": 1\n}"
+        },
+        "url": "{{baseUrl}}/api/listings/1"
+      }
+    },
+    {
+      "name": "Patch Listing (PATCH)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Camera CAM-014 Pro\",\n  \"description\": null\n}"
+        },
+        "url": "{{baseUrl}}/api/listings/1"
+      }
+    },
+    {
+      "name": "Search Listings by Tag",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/listings/search?tag=CaMeRa"
+      }
+    },
+    {
+      "name": "List Listings by Owner",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/listings/by-owner/1"
+      }
+    }
+  ]
+}
